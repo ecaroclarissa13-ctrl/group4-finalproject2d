@@ -1,0 +1,272 @@
+/* ==========================================================
+   QuickBite landing page
+   Orange and black, matching the animated banner.
+   Font: Poppins (the banner's rounded, heavy look)
+   ========================================================== */
+
+:root {
+  --orange: #F15A24;        /* brand orange: fills and large text */
+  --orange-deep: #D4440F;   /* buttons and small text (better contrast with white) */
+  --ink: #111111;
+  --white: #FFFFFF;
+  --tint: #FFF1EA;          /* light orange section background */
+
+  --font: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --radius: 16px;
+  --max: 1100px;
+
+  /* Must match your Animate stage size (Modify > Document) */
+  --banner-ratio: 800 / 300;
+}
+
+/* ---------- Reset and base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 3px; }
+
+section[id], footer[id] { scroll-margin-top: 1rem; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font: 700 1.15rem/1.3 var(--font);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  color: var(--white);
+  background: var(--orange-deep);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.btn-ghost { background: var(--white); }
+.btn-ghost:hover { background: var(--ink); color: var(--white); }
+
+.btn-small { padding: 0.5rem 1.1rem; font-size: 1rem; margin-top: auto; align-self: flex-start; background: var(--white); }
+.btn-small:hover { background: var(--orange-deep); border-color: var(--orange-deep); color: var(--white); }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 4px solid var(--orange); }
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+}
+
+.brand { display: inline-flex; align-items: baseline; text-decoration: none; }
+
+.brand-chevrons {
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.12em;
+  margin-right: 0.35rem;
+  color: var(--orange);
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+}
+
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+
+.nav a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--orange); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; padding-block: 3.5rem 2.5rem; }
+
+/* diagonal lines echo the ones in the banner artwork */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  background: var(--orange);
+  transform: rotate(-38deg);
+  display: none;
+}
+.hero::before { width: 360px; top: 90px; right: -110px; }
+.hero::after  { width: 260px; top: 170px; right: -130px; }
+
+.hero-inner { position: relative; z-index: 1; text-align: center; }
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  max-width: 14ch;
+  margin-inline: auto;
+}
+
+.hero-inner > p {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  font-size: 1.15rem;
+}
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+
+/* ---------- Animated banner ---------- */
+.banner-section { padding-block: 1.5rem 5rem; }
+
+.banner-frame {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: var(--banner-ratio);
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius);
+  /* first shadow = black border, second = orange offset block */
+  box-shadow: 0 0 0 3px var(--ink), 12px 12px 0 3px var(--orange);
+}
+
+.banner-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Shared section styles ---------- */
+.menu, .order { padding-block: 5rem; }
+.menu { background: var(--tint); }
+
+.menu h2, .order h2 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); text-wrap: balance; }
+
+.section-intro { max-width: 32rem; margin-top: 0.75rem; font-size: 1.1rem; }
+
+/* ---------- Menu ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.card img { display: block; width: 100%; height: auto; }
+.card h3 { font-size: 1.3rem; }
+.price { font-weight: 800; font-size: 1.5rem; color: var(--orange-deep); }
+
+/* ---------- Order form ---------- */
+.order-grid { display: grid; gap: 2.5rem; }
+
+.form-card {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--orange);
+}
+
+.field { display: grid; gap: 0.3rem; }
+.field-row { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+
+label { font-weight: 600; }
+
+input, select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+.form-message { font-weight: 600; color: var(--orange-deep); }
+.form-message:empty { display: none; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding-top: 3.5rem; color: var(--white); background: var(--ink); }
+.site-footer :focus-visible { outline-color: var(--white); }
+
+.footer-grid { display: grid; gap: 2rem; }
+
+.footer-logo { font-weight: 800; font-size: 1.9rem; letter-spacing: -0.03em; color: var(--orange); }
+.footer-title { margin-bottom: 0.75rem; font-size: 1.1rem; color: var(--orange); }
+
+.footer-list { display: grid; gap: 0.4rem; }
+.footer-list a { text-decoration: none; }
+.footer-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.95rem;
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 860px) {
+  .hero::before, .hero::after { display: block; }
+  .order-grid { grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .banner-frame { box-shadow: 0 0 0 3px var(--ink), 8px 8px 0 3px var(--orange); }
+  .field-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+/* ---------- About us ---------- */
+.about { padding-block: 0 5rem; text-align: center; }
+.about h2 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); }
+.about p { max-width: 36rem; margin: 1rem auto 0; font-size: 1.1rem; }
